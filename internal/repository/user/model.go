@@ -7,18 +7,18 @@ import (
 
 // User - модель пользователя
 type User struct {
-	ID       string `db:"id"`
+	ID       int64  `db:"id"`
 	Name     string `db:"name"`
 	IsActive bool   `db:"is_active"`
-	TeamID   string `db:"team_id"`
+	TeamName string `db:"team_name"`
 }
 
 func toModel(in *User) *model.User {
 	return &model.User{
-		ID:       in.ID,
+		ID:       model.UserID(in.ID),
 		Name:     in.Name,
 		IsActive: in.IsActive,
-		TeamID:   in.TeamID,
+		TeamName: in.TeamName,
 	}
 }
 

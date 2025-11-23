@@ -2,10 +2,12 @@
 -- +goose StatementBegin
 CREATE TABLE pull_requests
 (
-    id UUID DEFAULT uuid_generate_v4() NOT NULL CONSTRAINT pull_requests_pkey PRIMARY KEY,
+    id INTEGER CONSTRAINT pull_requests_pkey PRIMARY KEY,
     name TEXT NOT NULL,
-    author_id UUID NOT NULL REFERENCES users_pkey,
-    state INTEGER,
+    author_id INTEGER NOT NULL REFERENCES users(id),
+    status INTEGER,
+    created_at TIMESTAMPTZ DEFAULT now() NOT NULL,
+    merged_at TIMESTAMPTZ
 );
 -- +goose StatementEnd
 

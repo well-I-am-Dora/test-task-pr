@@ -3,24 +3,29 @@ package pull_request
 import (
 	"github.com/martyushova/pull-request/internal/model"
 	"github.com/samber/lo"
+	"time"
 	//	"github.com/samber/lo"
 )
 
 // PullRequest - модель pull request'a
 type PullRequest struct {
-	ID       string `db:"id"`
+	ID       int64  `db:"id"`
 	Name     string `db:"name"`
-	AuthorID string `db:"author_id"`
-	State    int    `db:"state"`
-	//ReviewersList *string `db:"parent_comment_id"`
+	AuthorID int64  `db:"author_id"`
+	Status   int    `db:"status"`
+
+	CreatedAt time.Time  `db:"created_at"`
+	MergedAt  *time.Time `db:"merged_at"`
 }
 
 func toModel(in *PullRequest) *model.PullRequest {
 	return &model.PullRequest{
-		ID:       in.ID,
-		Name:     in.Name,
-		AuthorID: in.AuthorID,
-		State:    model.PullRequestState(in.State),
+		ID:        model.PullRequestID(in.ID),
+		Name:      in.Name,
+		AuthorID:  model.UserID(in.AuthorID),
+		Status:    model.PullRequestStatus(in.Status),
+		CreatedAt: in.CreatedAt,
+		MergedAt:  in.MergedAt,
 	}
 }
 
